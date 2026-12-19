@@ -53,17 +53,47 @@ body.loading{overflow:hidden}
 @media(max-width:780px){#toTop{right:14px;bottom:14px;width:44px;height:44px}}
 #toast{position:fixed;left:50%;bottom:28px;z-index:10000;transform:translate(-50%,20px);background:#111a2e;color:var(--text);border:1px solid rgba(112,225,193,.5);padding:11px 18px;border-radius:10px;font-size:.9rem;box-shadow:0 14px 40px rgba(0,0,0,.5);opacity:0;visibility:hidden;transition:.3s;max-width:90vw;text-align:center}
 #toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.dots button{all:unset;box-sizing:border-box;width:13px;height:13px;border-radius:50%;cursor:pointer;display:grid;place-items:center;transition:transform .2s,box-shadow .2s}
+.dots button.r{background:#ff7185}.dots button.y{background:#ffd166}.dots button.g{background:var(--accent)}
+.dots{gap:8px}.dots button b{font:700 9px/1 'DM Sans',sans-serif;color:rgba(0,0,0,.65);opacity:0;transition:opacity .15s}
+.dots:hover button b{opacity:1}.dots button:hover{transform:scale(1.25);box-shadow:0 0 10px currentColor}
+.dots button.r:hover{box-shadow:0 0 10px #ff7185}.dots button.y:hover{box-shadow:0 0 10px #ffd166}.dots button.g:hover{box-shadow:0 0 10px var(--accent)}
+.dots button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.dots button.g b{font-size:7px;padding-left:1px}
+.code-card{transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .4s,border-color .4s}
+.code{max-height:420px;overflow:hidden;transition:max-height .45s ease,opacity .35s ease}
+.code-card.min .code{max-height:0;opacity:0}.code-card.min .dots{margin-bottom:0}
+.code-card.run{transform:scale(1.04);border-color:rgba(112,225,193,.55);box-shadow:0 25px 80px rgba(112,225,193,.18),0 25px 70px #0005}
+.code-card.run .code>div{animation:lineIn .45s ease both;animation-delay:calc(var(--i)*.12s)}
+@keyframes lineIn{from{opacity:0;transform:translateX(-12px)}to{opacity:1;transform:none}}
+.code-card.shake{animation:shake .5s}
+@keyframes shake{20%{transform:translateX(-9px) rotate(-1deg)}40%{transform:translateX(8px) rotate(1deg)}60%{transform:translateX(-6px)}80%{transform:translateX(4px)}}
+@media(prefers-reduced-motion:reduce){.code-card.run .code>div,.code-card.shake{animation:none}.code-card,.code{transition:none}}
+#progress{position:fixed;top:0;left:0;width:100%;height:3px;z-index:60;pointer-events:none}
+#progress i{display:block;height:100%;width:100%;transform-origin:left;transform:scaleX(0);background:linear-gradient(90deg,var(--accent),var(--blue));box-shadow:0 0 12px rgba(112,225,193,.7)}
+.navlinks a{position:relative;transition:color .25s}
+.navlinks a:not(.nav-resume):after{content:"";position:absolute;left:0;bottom:-6px;height:2px;width:100%;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.navlinks a.active{color:var(--accent)}.navlinks a.active:after{transform:scaleX(1)}
+.navlinks a.nav-resume{border:1px solid rgba(112,225,193,.5);color:var(--accent);padding:2px 12px;border-radius:8px}
+.navlinks a.nav-resume:hover{background:var(--accent);color:#07131a}
+.btn.resume{border-color:rgba(139,165,255,.55);color:#cfd9ff}.btn.resume:hover{background:var(--blue);color:#0b1020;border-color:var(--blue)}
+.typer{font:600 clamp(1.1rem,2.4vw,1.5rem) 'Space Grotesk',sans-serif;color:var(--text);margin:0 0 16px;min-height:1.9em}
+.typer #typed{color:var(--accent)}
+.cursor{display:inline-block;width:2px;height:1.1em;background:var(--accent);margin-left:3px;vertical-align:-.18em;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.cursor{animation:none}}
 </style></head>
 <body class="loading">
+<div id="progress" aria-hidden="true"><i></i></div>
 <div id="toast" role="status" aria-live="polite"></div>
 <div id="preloader" role="status" aria-live="polite"><div class="pl-logo"><span class="pl-tag">&lt;</span><span class="pl-name">Chetan</span><span class="pl-slash">/</span><span class="pl-tag r">&gt;</span></div><div class="pl-bar"><i></i></div><div class="pl-text">Loading portfolio</div></div>
 <noscript><style>#preloader{display:none}body.loading{overflow:auto}</style></noscript>
-<header><div class="container"><nav><a class="brand" href="#home" aria-label="Chetan home">&lt;Chetan<span>/</span>&gt;</a><button class="menu" aria-label="Toggle navigation" onclick="document.querySelector('.navlinks').classList.toggle('open')">☰</button><div class="navlinks"><a href="#about">About</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#certifications">Certifications</a><a href="#contact">Contact</a></div></nav></div></header>
+<header><div class="container"><nav><a class="brand" href="#home" aria-label="Chetan home">&lt;Chetan<span>/</span>&gt;</a><button class="menu" aria-label="Toggle navigation" onclick="document.querySelector('.navlinks').classList.toggle('open')">☰</button><div class="navlinks"><a href="#about">About</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#certifications">Certifications</a><a href="#contact">Contact</a><a class="nav-resume" href="Chetan_Godawale_Resume.pdf" download="Chetan_Godawale_Resume.pdf">Resume &darr;</a></div></nav></div></header>
 <main>
-<div class="container hero" id="home"><div class="reveal"><div class="eyebrow">Java · Spring Boot · Microservices · AWS</div><h1>Hi, I'm Chetan.<br>I build <span>backend</span><br>solutions.</h1><p>Passionate Software Engineer with <strong>5+ years of experience</strong> designing, developing and supporting enterprise web applications. I love coding, and I work with Java, Spring Boot, Microservices and REST APIs, with a focus on clean design, performance and reliable delivery.</p><div class="actions"><a class="btn primary" href="#contact">Let's connect ↗</a><a class="btn" href="mailto:chetangodawalework@gmail.com" data-email="chetangodawalework@gmail.com">Email me</a></div></div>
-<div class="code-card reveal"><div class="dots"><i></i><i></i><i></i></div><div class="code"><div><span class="blue">public class</span> <span class="green">Chetan</span> {</div><div>&nbsp; String role = <span class="green">"Software Engineer"</span>;</div><div>&nbsp; String[] stack = {</div><div>&nbsp;&nbsp; <span class="green">"Java"</span>, <span class="green">"Spring Boot"</span>,</div><div>&nbsp;&nbsp; <span class="green">"Microservices"</span>, <span class="green">"AWS"</span></div><div>&nbsp; };</div><div>&nbsp; String mindset = <span class="green">"Always Learning"</span>;</div><div><span class="blue">}</span></div></div></div></div>
+<div class="container hero" id="home"><div class="reveal"><div class="eyebrow">Java · Spring Boot · Microservices · AWS</div><h1>Hi, I'm Chetan.<br>I build <span>backend</span><br>solutions.</h1><div class="typer" aria-live="off">I'm a <span id="typed">Java Developer</span><span class="cursor"></span></div><p>Passionate Software Engineer with <strong>5+ years of experience</strong> designing, developing and supporting enterprise web applications. I love coding, and I work with Java, Spring Boot, Microservices and REST APIs, with a focus on clean design, performance and reliable delivery.</p><div class="actions"><a class="btn primary" href="#contact">Let's connect ↗</a><a class="btn" href="mailto:chetangodawalework@gmail.com" data-email="chetangodawalework@gmail.com">Email me</a><a class="btn resume" href="Chetan_Godawale_Resume.pdf" download="Chetan_Godawale_Resume.pdf">Download Resume &darr;</a></div></div>
+<div class="code-card reveal"><div class="dots"><button type="button" class="dot r" aria-label="Close" title="Close"><b>&times;</b></button><button type="button" class="dot y" aria-label="Minimize" title="Minimize"><b>&minus;</b></button><button type="button" class="dot g" aria-label="Run and expand" title="Run"><b>&#9654;</b></button></div><div class="code"><div><span class="blue">public class</span> <span class="green">Chetan</span> {</div><div>&nbsp; String role = <span class="green">"Software Engineer"</span>;</div><div>&nbsp; String[] stack = {</div><div>&nbsp;&nbsp; <span class="green">"Java"</span>, <span class="green">"Spring Boot"</span>,</div><div>&nbsp;&nbsp; <span class="green">"Microservices"</span>, <span class="green">"AWS"</span></div><div>&nbsp; };</div><div>&nbsp; String mindset = <span class="green">"Always Learning"</span>;</div><div><span class="blue">}</span></div></div></div></div>
 
-<section id="about"><div class="container reveal"><div class="section-head"><div class="eyebrow">Introduction</div><h2>About Me</h2><p>Engineering practical solutions for enterprise applications.</p></div><div class="about-grid"><div class="copy">I am a Software Engineer based in Pune, India, with 5+ years of experience, including internship, designing, developing and supporting enterprise web applications across the full SDLC. My hands-on expertise covers white-collar onboarding, attendance and leave, travel and expense, and payroll workflows (LOP, LOP Reversal, General Settings), along with SQL Server optimization, debugging, client communication and L3 production support.<br><br>I love coding and genuinely enjoy the craft of turning requirements into working software. I take strong ownership, can build applications from scratch without constant guidance, and deliver reliable fixes and features under high pressure and tight deadlines. I am currently exploring Generative AI, RAG, LLMs and AI agent development.</div><div class="stats"><div class="stat"><strong>5+ Years</strong><span>Software development experience</span></div><div class="stat"><strong>Java</strong><span>Primary programming language</span></div><div class="stat"><strong>9s &rarr; 1s</strong><span>Expense Report pop-up load time</span></div><div class="stat"><strong>L3</strong><span>Production support experience</span></div></div></div></div></section>
+<section id="about"><div class="container reveal"><div class="section-head"><div class="eyebrow">Introduction</div><h2>About Me</h2><p>Engineering practical solutions for enterprise applications.</p></div><div class="about-grid"><div class="copy">I am a Software Engineer based in Pune, India, with 5+ years of experience, including internship, designing, developing and supporting enterprise web applications across the full SDLC. My hands-on expertise covers white-collar onboarding, attendance and leave, travel and expense, and payroll workflows (LOP, LOP Reversal, General Settings), along with SQL Server optimization, debugging, client communication and L3 production support.<br><br>I love coding and genuinely enjoy the craft of turning requirements into working software. I take strong ownership, can build applications from scratch without constant guidance, and deliver reliable fixes and features under high pressure and tight deadlines. I am currently exploring Generative AI, RAG, LLMs and AI agent development.</div><div class="stats"><div class="stat"><strong data-count="5" data-suffix="+ Years">5+ Years</strong><span>Software development experience</span></div><div class="stat"><strong>Java</strong><span>Primary programming language</span></div><div class="stat"><strong data-count="9" data-suffix="s &rarr; 1s">9s &rarr; 1s</strong><span>Expense Report pop-up load time</span></div><div class="stat"><strong>L3</strong><span>Production support experience</span></div></div></div></div></section>
 
 <section id="skills"><div class="container reveal"><div class="section-head"><div class="eyebrow">My toolkit</div><h2>Technical Skills</h2><p>Technologies, frameworks and engineering practices from my experience.</p></div><div class="skills">
 <div class="card skill-card"><div class="ico">&lt;/&gt;</div><h3>Languages & Core Java</h3><div class="tags"><span class="tag">Core Java (Java 8 to 21)</span><span class="tag">Advanced Java</span><span class="tag">JDBC</span><span class="tag">JSP</span><span class="tag">SQL</span><span class="tag">JavaScript</span></div></div>
@@ -129,6 +159,49 @@ document.querySelectorAll('a[data-email]').forEach(a=>a.addEventListener('click'
  const ok=await copy(to);
  say(w?(ok?'Opening Gmail. Email also copied: '+to:'Opening Gmail to '+to):(ok?'Email copied: '+to:'Email: '+to));
 }));
+})();
+(function(){
+const card=document.querySelector('.code-card');if(!card)return;
+const lines=[...card.querySelectorAll('.code>div')];lines.forEach((l,i)=>l.style.setProperty('--i',i));
+const toast=document.getElementById('toast');let tt;
+function say(m){if(!toast)return;toast.textContent=m;toast.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('show'),2800)}
+card.querySelector('.dot.r').addEventListener('click',()=>{card.classList.remove('shake');void card.offsetWidth;card.classList.add('shake');say("Nice try! Good code never closes.")});
+card.querySelector('.dot.y').addEventListener('click',()=>{card.classList.toggle('min');if(card.classList.contains('min'))card.classList.remove('run')});
+card.querySelector('.dot.g').addEventListener('click',()=>{
+ card.classList.remove('min');
+ if(card.classList.contains('run')){card.classList.remove('run');return}
+ card.classList.add('run');say('Running Chetan.java ... Build successful');
+});
+})();
+(function(){
+// scroll progress
+const bar=document.querySelector('#progress i');
+function prog(){const h=document.documentElement.scrollHeight-innerHeight;bar.style.transform='scaleX('+(h>0?Math.min(1,scrollY/h):0)+')'}
+addEventListener('scroll',prog,{passive:true});addEventListener('resize',prog);prog();
+// scroll spy
+const links=[...document.querySelectorAll('.navlinks a[href^="#"]')];
+const map=new Map(links.map(a=>[a.getAttribute('href').slice(1),a]));
+function spy(){let cur='';const y=scrollY+120;
+ map.forEach((a,id)=>{const el=document.getElementById(id);if(el&&el.offsetTop<=y)cur=id});
+ if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)cur='contact';
+ links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+cur))}
+addEventListener('scroll',spy,{passive:true});spy();
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// counters
+const co=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;co.unobserve(e.target);
+ const el=e.target,n=+el.dataset.count,suf=el.dataset.suffix||'';
+ if(reduce){el.innerHTML=n+suf;return}
+ const t0=performance.now(),D=1200;
+ (function f(t){const k=Math.min(1,(t-t0)/D),v=Math.round(n*(1-Math.pow(1-k,3)));el.innerHTML=v+suf;if(k<1)requestAnimationFrame(f)})(t0)}),{threshold:.6});
+document.querySelectorAll('[data-count]').forEach(el=>{if(!reduce)el.innerHTML='0'+(el.dataset.suffix||'');co.observe(el)});
+// typing roles
+const t=document.getElementById('typed');
+if(t&&!reduce){const roles=['Java Developer','Spring Boot Engineer','Backend Problem Solver','L3 Production Support Specialist'];let r=0,c=0,del=false;
+ (function tick(){const w=roles[r];t.textContent=w.slice(0,c);
+  let d=del?35:70;
+  if(!del&&c===w.length){d=1500;del=true}else if(del&&c===0){del=false;r=(r+1)%roles.length;d=350}else c+=del?-1:1;
+  setTimeout(tick,d)})();
+}
 })();
 document.getElementById('year').textContent=new Date().getFullYear();
 const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');observer.unobserve(e.target)}}),{threshold:.12});

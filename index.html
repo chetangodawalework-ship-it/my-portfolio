@@ -51,13 +51,16 @@ body.loading{overflow:hidden}
 #toTop:hover svg{transform:translateY(-3px)}
 #toTop:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 @media(max-width:780px){#toTop{right:14px;bottom:14px;width:44px;height:44px}}
+#toast{position:fixed;left:50%;bottom:28px;z-index:10000;transform:translate(-50%,20px);background:#111a2e;color:var(--text);border:1px solid rgba(112,225,193,.5);padding:11px 18px;border-radius:10px;font-size:.9rem;box-shadow:0 14px 40px rgba(0,0,0,.5);opacity:0;visibility:hidden;transition:.3s;max-width:90vw;text-align:center}
+#toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
 </style></head>
 <body class="loading">
+<div id="toast" role="status" aria-live="polite"></div>
 <div id="preloader" role="status" aria-live="polite"><div class="pl-logo"><span class="pl-tag">&lt;</span><span class="pl-name">Chetan</span><span class="pl-slash">/</span><span class="pl-tag r">&gt;</span></div><div class="pl-bar"><i></i></div><div class="pl-text">Loading portfolio</div></div>
 <noscript><style>#preloader{display:none}body.loading{overflow:auto}</style></noscript>
 <header><div class="container"><nav><a class="brand" href="#home" aria-label="Chetan home">&lt;Chetan<span>/</span>&gt;</a><button class="menu" aria-label="Toggle navigation" onclick="document.querySelector('.navlinks').classList.toggle('open')">☰</button><div class="navlinks"><a href="#about">About</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#certifications">Certifications</a><a href="#contact">Contact</a></div></nav></div></header>
 <main>
-<div class="container hero" id="home"><div class="reveal"><div class="eyebrow">Java · Spring Boot · Microservices · AWS</div><h1>Hi, I'm Chetan.<br>I build <span>backend</span><br>solutions.</h1><p>Passionate Software Engineer with <strong>5+ years of experience</strong> designing, developing and supporting enterprise web applications. I love coding, and I work with Java, Spring Boot, Microservices and REST APIs, with a focus on clean design, performance and reliable delivery.</p><div class="actions"><a class="btn primary" href="#contact">Let's connect ↗</a><a class="btn" href="mailto:chetangodawalework@gmail.com">Email me</a></div></div>
+<div class="container hero" id="home"><div class="reveal"><div class="eyebrow">Java · Spring Boot · Microservices · AWS</div><h1>Hi, I'm Chetan.<br>I build <span>backend</span><br>solutions.</h1><p>Passionate Software Engineer with <strong>5+ years of experience</strong> designing, developing and supporting enterprise web applications. I love coding, and I work with Java, Spring Boot, Microservices and REST APIs, with a focus on clean design, performance and reliable delivery.</p><div class="actions"><a class="btn primary" href="#contact">Let's connect ↗</a><a class="btn" href="mailto:chetangodawalework@gmail.com" data-email="chetangodawalework@gmail.com">Email me</a></div></div>
 <div class="code-card reveal"><div class="dots"><i></i><i></i><i></i></div><div class="code"><div><span class="blue">public class</span> <span class="green">Chetan</span> {</div><div>&nbsp; String role = <span class="green">"Software Engineer"</span>;</div><div>&nbsp; String[] stack = {</div><div>&nbsp;&nbsp; <span class="green">"Java"</span>, <span class="green">"Spring Boot"</span>,</div><div>&nbsp;&nbsp; <span class="green">"Microservices"</span>, <span class="green">"AWS"</span></div><div>&nbsp; };</div><div>&nbsp; String mindset = <span class="green">"Always Learning"</span>;</div><div><span class="blue">}</span></div></div></div></div>
 
 <section id="about"><div class="container reveal"><div class="section-head"><div class="eyebrow">Introduction</div><h2>About Me</h2><p>Engineering practical solutions for enterprise applications.</p></div><div class="about-grid"><div class="copy">I am a Software Engineer based in Pune, India, with 5+ years of experience, including internship, designing, developing and supporting enterprise web applications across the full SDLC. My hands-on expertise covers white-collar onboarding, attendance and leave, travel and expense, and payroll workflows (LOP, LOP Reversal, General Settings), along with SQL Server optimization, debugging, client communication and L3 production support.<br><br>I love coding and genuinely enjoy the craft of turning requirements into working software. I take strong ownership, can build applications from scratch without constant guidance, and deliver reliable fixes and features under high pressure and tight deadlines. I am currently exploring Generative AI, RAG, LLMs and AI agent development.</div><div class="stats"><div class="stat"><strong>5+ Years</strong><span>Software development experience</span></div><div class="stat"><strong>Java</strong><span>Primary programming language</span></div><div class="stat"><strong>9s &rarr; 1s</strong><span>Expense Report pop-up load time</span></div><div class="stat"><strong>L3</strong><span>Production support experience</span></div></div></div></div></section>
@@ -93,7 +96,7 @@ body.loading{overflow:hidden}
 <div class="card"><h3>Achievements</h3><p><span class="medal">&#127942;</span> Best Student of the Year Award, 2021–2022</p><p><span class="medal">&#127942;</span> First Rank, Intercollegiate Project Presentation Competition</p></div>
 </div><div class="card" style="margin-top:15px"><h3>Currently Learning</h3><div class="tags"><span class="tag">Generative AI</span><span class="tag">RAG</span><span class="tag">LLMs</span><span class="tag">AI Agent Development</span><span class="tag">Agent-to-Agent (A2A)</span><span class="tag">Human-in-the-Loop</span><span class="tag">MCP</span><span class="tag">Agent Memory & Tools</span></div></div></div></section>
 
-<section id="contact"><div class="container reveal"><div class="contact"><div><div class="eyebrow">Get in touch</div><h2 style="font-size:2rem;margin-top:7px">Let's build something meaningful.</h2><p>Open to connecting about Java Developer and Software Engineer opportunities.</p></div><div class="contact-links"><a href="mailto:chetangodawalework@gmail.com">✉ chetangodawalework@gmail.com</a><a href="tel:+917741909244">☎ +91 77419 09244</a><a href="https://www.linkedin.com/in/chetan-godawale-5b2840233/" target="_blank" rel="noreferrer">↗ LinkedIn Profile</a></div></div></div></section>
+<section id="contact"><div class="container reveal"><div class="contact"><div><div class="eyebrow">Get in touch</div><h2 style="font-size:2rem;margin-top:7px">Let's build something meaningful.</h2><p>Open to connecting about Java Developer and Software Engineer opportunities.</p></div><div class="contact-links"><a href="mailto:chetangodawalework@gmail.com" data-email="chetangodawalework@gmail.com">✉ chetangodawalework@gmail.com</a><a href="tel:+917741909244">☎ +91 77419 09244</a><a href="https://www.linkedin.com/in/chetan-godawale-5b2840233/" target="_blank" rel="noreferrer">↗ LinkedIn Profile</a></div></div></div></section>
 <button id="toTop" type="button" aria-label="Back to top" title="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg></button>
 </main><footer>© <span id="year"></span> Chetan Godawale · Software Engineer · Pune, India</footer>
 <script>
@@ -110,6 +113,22 @@ const b=document.getElementById('toTop');if(!b)return;
 const toggle=()=>b.classList.toggle('show',scrollY>400);
 addEventListener('scroll',toggle,{passive:true});toggle();
 b.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
+})();
+(function(){
+const toast=document.getElementById('toast');let tt;
+function say(m){toast.textContent=m;toast.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('show'),3500)}
+async function copy(t){try{await navigator.clipboard.writeText(t);return true}catch(e){const a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}a.remove();return ok}}
+const mobile=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+document.querySelectorAll('a[data-email]').forEach(a=>a.addEventListener('click',async e=>{
+ const to=a.dataset.email;
+ if(mobile)return; // phones open their mail app via mailto
+ e.preventDefault();
+ const subject=encodeURIComponent('Opportunity for Java Developer role');
+ const url='https://mail.google.com/mail/?view=cm&fs=1&to='+to+'&su='+subject;
+ const w=window.open(url,'_blank','noopener');
+ const ok=await copy(to);
+ say(w?(ok?'Opening Gmail. Email also copied: '+to:'Opening Gmail to '+to):(ok?'Email copied: '+to:'Email: '+to));
+}));
 })();
 document.getElementById('year').textContent=new Date().getFullYear();
 const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');observer.unobserve(e.target)}}),{threshold:.12});
